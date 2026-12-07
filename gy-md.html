@@ -2093,7 +2093,7 @@
   </script>
 </section>
 
-<section id="guide-section" aria-label="단지 조경 배치도" style="scroll-margin-top: 87px;">
+<section id="guide-section" aria-label="단지 조경 배치도" style="scroll-margin-top: 64px;">
   <div class="guide-section__inner">
     <div class="guide-section__map" data-gs-map="">
       <img class="guide-section__img" src="./img/gy-md/guide-temp.jpg" width="2499" height="2576" alt="더샵광양레이크센텀 도슨트 투어 맵 — 루트나 장소를 누르면 해당 안내로 이동합니다" decoding="async" draggable="false">
@@ -2209,14 +2209,21 @@
     #guide-section .guide-section__hs--point{
       z-index:2;
       left:var(--x); top:var(--y);
-      width:max(var(--d), calc(30px * var(--dk, 1)));
+      width:var(--d);   /* 지도 폭 대비 % — PC · 모바일 같은 비율 */
       aspect-ratio:1/1; height:auto;
       transform:translate(-50%,-50%);
       border-radius:50%;
     }
-    @container gs (max-width:640px){
-      #guide-section .guide-section__hs--point{ width:max(var(--d), calc(26px * var(--dk, 1))); }
+    /* 보이지 않는 터치 영역 — 원이 작아도 손가락으로 누를 수 있게 최소 크기 보장 */
+    #guide-section .guide-section__hit{
+      position:absolute; left:50%; top:50%;
+      width:max(100%, 30px); aspect-ratio:1/1;
+      transform:translate(-50%,-50%); border-radius:50%;
     }
+    @container gs (max-width:640px){
+      #guide-section .guide-section__hit{ width:max(100%, 26px); }
+    }
+    #guide-section.is-edit:not(.is-test) .guide-section__hit{ width:100%; }
 
     #guide-section .guide-section__hs--ring::before{
       border:1.5px solid rgba(255,255,255,0);
@@ -2320,7 +2327,7 @@
       50%    { opacity:1; transform:scale(1);
                border-color:rgba(255,255,255,.9);
                background:radial-gradient(circle, rgba(var(--gs-rgb),.04) 0 50%, rgba(var(--gs-rgb),.18) 100%);
-               box-shadow:0 0 0 1px rgba(var(--gs-rgb),.55), 0 0 18px 2px rgba(var(--gs-rgb),.3); }
+               box-shadow:0 0 0 1px rgba(var(--gs-rgb),.55), 0 0 min(18px, 1.8cqw) min(2px, 0.2cqw) rgba(var(--gs-rgb),.3); }
     }
 
     #guide-section .guide-section__hs.is-locate{ z-index:5; }
@@ -2339,11 +2346,11 @@
       0%,100%{ transform:scale(1);
                border-color:rgba(255,255,255,.95);
                background:radial-gradient(circle, rgba(var(--gs-rgb),.08) 0 50%, rgba(var(--gs-rgb),.26) 100%);
-               box-shadow:0 0 0 1.5px rgba(var(--gs-rgb),.85), 0 0 18px 3px rgba(var(--gs-rgb),.3); }
+               box-shadow:0 0 0 1.5px rgba(var(--gs-rgb),.85), 0 0 min(18px, 1.8cqw) min(3px, 0.3cqw) rgba(var(--gs-rgb),.3); }
       50%    { transform:scale(1.1);
                border-color:#fff;
                background:radial-gradient(circle, rgba(var(--gs-rgb),.14) 0 50%, rgba(var(--gs-rgb),.4) 100%);
-               box-shadow:0 0 0 1.5px rgb(var(--gs-rgb)), 0 0 30px 7px rgba(var(--gs-rgb),.42); }
+               box-shadow:0 0 0 1.5px rgb(var(--gs-rgb)), 0 0 min(30px, 3cqw) min(7px, 0.7cqw) rgba(var(--gs-rgb),.42); }
     }
     @keyframes gs-locate-ripple{
       0%  { opacity:.8; transform:scale(1); }
@@ -2657,7 +2664,7 @@
       opacity:1; transform:scale(1);
       border-color:rgba(255,255,255,.95);
       background:radial-gradient(circle, rgba(var(--gs-rgb),.06) 0 50%, rgba(var(--gs-rgb),.28) 100%);
-      box-shadow:0 0 0 1px rgba(var(--gs-rgb),.75), 0 0 0 6px rgba(var(--gs-gold),.28), 0 0 22px rgba(var(--gs-rgb),.4);
+      box-shadow:0 0 0 1px rgba(var(--gs-rgb),.75), 0 0 0 min(6px, 0.6cqw) rgba(var(--gs-gold),.28), 0 0 min(22px, 2.2cqw) rgba(var(--gs-rgb),.4);
       transition-duration:.18s;
     }
     #guide-section:not(.is-edit) .guide-section__hs.is-press .guide-section__tip{
@@ -2865,7 +2872,7 @@
       function vars(h){
         var s = '--x:' + h.x + '%;--y:' + h.y + '%;';
         if (isZone(h)) s += '--w:' + h.w + '%;--h:' + h.h + '%;';
-        else s += '--d:' + dOf(h) + '%;--dk:' + Math.round(dOf(h) / baseD(h) * 1000) / 1000 + ';';
+        else s += '--d:' + dOf(h) + '%;';
         return s;
       }
 
@@ -2897,6 +2904,7 @@
                ' style="' + vars(h) + (n != null ? '--gs-n:' + n + ';' : '') + '"' +
                (zone || h.go ? '' : ' aria-haspopup="dialog"') +
                ' aria-label="' + esc(label) + '">' +
+                 (zone ? '' : '<span class="guide-section__hit" aria-hidden="true"></span>') +
                  '<span class="guide-section__tip' + (below ? ' guide-section__tip--below' : '') +
                  '" aria-hidden="true">' + tip + '</span>' + handles +
                '</button>';
@@ -4117,9 +4125,7 @@
             h.y = r1(clamp(o.y + dy, 0, 100));
           }
         } else if (drag.mode === 'r'){
-          /* 화면상 원 지름 1% 당 px — 작은 화면의 최소 크기 보장까지 반영 */
-          var ppd = Math.max(drag.rw / 100, 30 / baseD(o));
-          setD(h, dOf(o) + (e.clientX - drag.sx) * 2 / ppd);
+          setD(h, dOf(o) + dx * 2);
         } else {
           var L = o.x, T = o.y, R = o.x + o.w, B = o.y + o.h, m = drag.mode;
           if (m.indexOf('w') > -1) L = clamp(Math.min(L + dx, R - 1), 0, 100);
