@@ -2093,7 +2093,7 @@
   </script>
 </section>
 
-<section id="guide-section" aria-label="단지 조경 배치도" style="scroll-margin-top: 90px;">
+<section id="guide-section" aria-label="단지 조경 배치도" style="scroll-margin-top: 87px;">
   <div class="guide-section__inner">
     <div class="guide-section__map" data-gs-map="">
       <img class="guide-section__img" src="./img/gy-md/guide-temp.jpg" width="2499" height="2576" alt="더샵광양레이크센텀 도슨트 투어 맵 — 루트나 장소를 누르면 해당 안내로 이동합니다" decoding="async" draggable="false">
@@ -2209,13 +2209,13 @@
     #guide-section .guide-section__hs--point{
       z-index:2;
       left:var(--x); top:var(--y);
-      width:max(var(--d), 30px);
+      width:max(var(--d), calc(30px * var(--dk, 1)));
       aspect-ratio:1/1; height:auto;
       transform:translate(-50%,-50%);
       border-radius:50%;
     }
     @container gs (max-width:640px){
-      #guide-section .guide-section__hs--point{ width:max(var(--d), 26px); }
+      #guide-section .guide-section__hs--point{ width:max(var(--d), calc(26px * var(--dk, 1))); }
     }
 
     #guide-section .guide-section__hs--ring::before{
@@ -2409,6 +2409,8 @@
     #guide-section .gse-help{ margin:6px 0 10px; color:#a3aca6; }
     #guide-section .gse-row{ display:flex; gap:6px; margin-top:8px; }
     #guide-section .gse-row > *{ flex:1; }
+    #guide-section .gse-size{ margin-top:2px; }
+    #guide-section .gse input[type="range"]{ padding:0; border:0; accent-color:#ffd54a; }
     #guide-section .gse-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin-top:6px; }
     #guide-section .gse-f{ display:flex; flex-direction:column; gap:3px; margin-top:6px; }
     #guide-section .gse-f > span{ color:#a3aca6; font-size:11px; }
@@ -2705,6 +2707,7 @@
 
          편하게 맞추는 법 : 주소 뒤에 ?hs=edit
            · 원 · 이름표 드래그 = 위치 이동
+           · 번호 원 클릭 → 노란 점 드래그 · 슬라이더 · + / − 키 = 그 원만 크기 조절 → [전체 코드 복사]
            · [코스 통째로 이동] → 코스 선이나 점선 상자를 끌면 코스 전체가 한 번에 이동 (축소/확대 버튼으로 크기 조정)
            · [점 개별 편집] → 점 드래그 · 선 위 클릭으로 점 추가 · 더블클릭 삭제 → [전체 코드 복사]
            · [끝에 이어 그리기] → 배치도를 차례로 클릭해 점을 이어 붙이기
@@ -2713,11 +2716,11 @@
       /*@GR-START*/
       var GROUPS = {
         community: { name:'LEISURE COURSE', color:'87,113,146', line:true,
-                path:[[55.6,41.8], [55.4,43.1], [54.9,44.9], [54.2,46.3], [53.1,47.3], [51.5,47.9], [43.3,47.9], [43.3,44.4], [42.7,43.1], [41.3,42.4], [33.3,42.4], [33.3,38.9], [32.0,38.9], [31.8,37.9], [30.2,37.2], [30.0,36.5], [31.7,35.3], [31.7,34.7], [31.0,34.3], [29.7,34.3], [28.7,34.7], [28.0,33.8], [28.5,33.1], [28.7,32.2], [29.4,32.0], [31.5,32.7], [33.6,33.9], [37.6,33.8], [38.9,34.7], [41.3,38.8], [42.1,39.4], [43.4,39.6], [53.6,39.6], [54.9,40.2], [55.6,41.8]] },
+                path:[[55.6,41.8], [55.4,43.1], [54.9,44.9], [54.2,46.3], [53.1,47.3], [51.5,47.9], [43.3,47.9], [43.3,44.4], [42.7,43.1], [41.3,42.4], [33.3,42.4], [33.3,38.9], [32,38.9], [31.8,37.9], [30.2,37.2], [30,36.5], [31.7,35.3], [31.7,34.7], [31,34.3], [29.7,34.3], [28.7,34.7], [28,33.8], [28.5,33.1], [28.7,32.2], [29.4,32], [31.5,32.7], [33.6,33.9], [37.6,33.8], [38.9,34.7], [41.3,38.8], [42.1,39.4], [43.4,39.6], [53.6,39.6], [54.9,40.2], [55.6,41.8]] },
         open: { name:'BALANCE COURSE', color:'186,120,87', line:true,
-                path:[[21.6,27.4], [20.2,27.3], [15.8,29.6], [15.4,31.6], [16.9,33.3], [18.5,33.3], [18.8,34.3], [18.4,35.5], [19.0,36.6], [20.6,36.8], [21.5,38.0], [24.7,38.0], [24.7,44.0], [27.6,44.0], [27.6,47.9], [22.8,47.9], [30.4,47.9], [33.2,49.9], [36.8,49.9], [38.1,50.6], [38.6,52.7], [40.2,54.1], [43.1,55.1], [46.8,55.6], [53.6,55.3], [59.9,55.0], [62.3,55.1], [64.7,54.4], [67.6,54.3], [70.5,55.7], [72.6,56.2], [73.7,55.5], [73.7,51.9], [78.8,51.9], [80.4,53.3], [86.0,53.3], [80.4,53.3], [78.8,51.9], [73.7,51.9], [73.7,55.5], [72.6,56.2], [70.5,55.7], [67.6,54.3], [64.7,54.4], [61.7,55.1], [61.7,56.2], [65.6,56.5], [65.6,56.8], [60.5,57.1], [60.5,57.5], [65.6,58.0]] },
+                path:[[21.6,27.4], [20.2,27.3], [15.8,29.6], [15.4,31.6], [16.9,33.3], [18.5,33.3], [18.8,34.3], [18.4,35.5], [19,36.6], [20.6,36.8], [21.5,38], [24.7,38], [24.7,44], [27.6,44], [27.6,47.9], [22.8,47.9], [30.4,47.9], [33.2,49.9], [36.8,49.9], [38.1,50.6], [38.6,52.7], [40.2,54.1], [43.1,55.1], [46.8,55.6], [53.6,55.3], [59.9,55], [62.3,55.1], [64.7,54.4], [67.6,54.3], [70.5,55.7], [72.6,56.2], [73.7,55.5], [73.7,51.9], [78.8,51.9], [80.4,53.3], [86,53.3], [80.4,53.3], [78.8,51.9], [73.7,51.9], [73.7,55.5], [72.6,56.2], [70.5,55.7], [67.6,54.3], [64.7,54.4], [61.7,55.1], [61.7,56.2], [65.6,56.5], [65.6,56.8], [60.5,57.1], [60.5,57.5], [65.6,58]] },
         walk: { name:'WALKING COURSE', color:'157,182,125', line:true,
-                path:[[86.5,60.3], [86.5,62.6], [85.2,62.6], [83.6,61.4], [80.4,61.0], [78.9,60.2], [76.0,59.7], [73.6,58.7], [70.5,58.2], [68.1,58.6], [60.2,57.8], [60.2,56.7], [62.7,56.5], [60.9,56.4], [60.9,51.3], [60.5,51.1], [60.5,50.2], [62.9,49.0], [67.0,49.0], [68.5,48.2], [69.1,45.3], [68.6,43.9], [65.5,39.9], [64.1,39.2], [62.6,39.2], [62.6,38.0], [55.6,33.3], [49.0,31.2], [45.2,28.0], [42.6,26.3], [40.7,25.4], [39.2,25.3], [37.3,25.6], [33.6,27.6], [31.0,28.0], [28.4,27.4], [25.6,25.9], [24.6,27.6], [22.5,26.8], [21.8,27.2], [20.2,31.9], [18.0,33.1], [18.4,34.1], [18.0,35.3], [18.8,36.8], [20.6,37.4], [21.0,38.6], [24.1,38.6], [24.1,44.5], [27.1,44.5], [27.1,48.4], [30.1,48.4], [32.9,50.4], [36.6,50.4], [37.6,51.0], [38.1,53.1], [39.4,54.4], [43.1,55.7], [46.8,56.1], [60.9,55.6]] }
+                path:[[86.5,60.3], [86.5,62.6], [85.2,62.6], [83.6,61.4], [80.4,61], [78.9,60.2], [76,59.7], [73.6,58.7], [70.5,58.2], [68.1,58.6], [60.2,57.8], [60.2,56.7], [62.7,56.5], [60.9,56.4], [60.9,51.3], [60.5,51.1], [60.5,50.2], [62.9,49], [67,49], [68.5,48.2], [69.1,45.3], [68.6,43.9], [65.5,39.9], [64.1,39.2], [62.6,39.2], [62.6,38], [55.6,33.3], [49,31.2], [45.2,28], [42.6,26.3], [40.7,25.4], [39.2,25.3], [37.3,25.6], [33.6,27.6], [31,28], [28.4,27.4], [25.6,25.9], [24.6,27.6], [22.5,26.8], [21.8,27.2], [20.2,31.9], [18,33.1], [18.4,34.1], [18,35.3], [18.8,36.8], [20.6,37.4], [21,38.6], [24.1,38.6], [24.1,44.5], [27.1,44.5], [27.1,48.4], [30.1,48.4], [32.9,50.4], [36.6,50.4], [37.6,51], [38.1,53.1], [39.4,54.4], [43.1,55.7], [46.8,56.1], [60.9,55.6]] }
       };
       /*@GR-END*/
 
@@ -2728,28 +2731,28 @@
         { type:'zone', code:'community', name:'LEISURE COURSE', x:52.5, y:19.8, w:18.7, h:2.6 },
         { type:'zone', code:'open', name:'BALANCE COURSE', x:13.1, y:61.1, w:20.2, h:2.6 },
         { type:'zone', code:'walk', name:'WALKING COURSE', x:55.9, y:65.8, w:20.2, h:2.6 },
-        { type:'zone', code:'community', name:'ROUTE.1 LEISURE COURSE', x:15.0, y:73.7, w:31.5, h:2.5 },
-        { type:'zone', code:'open', name:'ROUTE.2 BALANCE COURSE', x:15.0, y:83.7, w:32.9, h:2.4 },
-        { type:'zone', code:'walk', name:'ROUTE.3 WALKING COURSE', x:15.0, y:94.2, w:44.4, h:2.4 },
+        { type:'zone', code:'community', name:'ROUTE.1 LEISURE COURSE', x:15, y:73.7, w:31.5, h:2.5 },
+        { type:'zone', code:'open', name:'ROUTE.2 BALANCE COURSE', x:15, y:83.7, w:32.9, h:2.4 },
+        { type:'zone', code:'walk', name:'ROUTE.3 WALKING COURSE', x:15, y:94.2, w:44.4, h:2.4 },
         { type:'item', code:'1', name:'네이처테라스', x:49.3, y:42.4, cat:'community' },
         { type:'item', code:'2', name:'워터테라스', x:43.3, y:41.4, cat:'community' },
         { type:'item', code:'3', name:'플루메리아 아일랜드', x:36.5, y:37.3, cat:'community' },
-        { type:'item', code:'4', name:'페르마타가든', x:29.0, y:34.6, cat:'community' },
+        { type:'item', code:'4', name:'페르마타가든', x:29, y:34.6, cat:'community' },
         { type:'item', code:'5', name:'제로밸리가든', x:18.5, y:30.2, cat:'open' },
         { type:'item', code:'6', name:'써니빌리지 탐험', x:35.6, y:52.3, cat:'open' },
         { type:'item', code:'7', name:'메디테이션가든', x:78.8, y:51.5, cat:'open' },
         { type:'item', code:'8', name:'엔트런스플라자', x:67.4, y:56.7, cat:'open' },
-        { type:'item', code:'9', name:'레이어드가든', x:65.0, y:44.1, cat:'walk' },
+        { type:'item', code:'9', name:'레이어드가든', x:65, y:44.1, cat:'walk' },
         { type:'item', code:'10', name:'썬큰가든', x:57.7, y:36.8, cat:'walk' },
-        { type:'item', code:'10', name:'썬큰가든', x:58.6, y:53.0, cat:'walk' },
-        { type:'item', code:'1', name:'네이처테라스', x:15.2, y:77.8, cat:'community' },
-        { type:'item', code:'2', name:'워터테라스', x:36.4, y:77.8, cat:'community' },
-        { type:'item', code:'3', name:'플루메리아 아일랜드', x:59.1, y:77.8, cat:'community' },
-        { type:'item', code:'4', name:'페르마타가든', x:81.4, y:77.8, cat:'community' },
-        { type:'item', code:'8', name:'엔트런스플라자', x:15.2, y:87.4, cat:'open' },
-        { type:'item', code:'7', name:'메디테이션가든', x:30.9, y:87.4, cat:'open' },
-        { type:'item', code:'6', name:'써니빌리지 탐험', x:57.2, y:87.4, cat:'open' },
-        { type:'item', code:'5', name:'제로밸리가든', x:81.4, y:87.4, cat:'open' }
+        { type:'item', code:'10', name:'썬큰가든', x:58.6, y:53, cat:'walk' },
+        { type:'item', code:'1', name:'네이처테라스', x:15.3, y:79.4, d:6.8, cat:'community' },
+        { type:'item', code:'2', name:'워터테라스', x:36.6, y:79.5, d:6.8, cat:'community' },
+        { type:'item', code:'3', name:'플루메리아 아일랜드', x:59.1, y:79.2, d:6.6, cat:'community' },
+        { type:'item', code:'4', name:'페르마타가든', x:81.6, y:79.3, d:6.8, cat:'community' },
+        { type:'item', code:'8', name:'엔트런스플라자', x:15.2, y:89.3, d:6.8, cat:'open' },
+        { type:'item', code:'7', name:'메디테이션가든', x:30.9, y:89.5, d:6.8, cat:'open' },
+        { type:'item', code:'6', name:'써니빌리지 탐험', x:57.3, y:88.9, d:6.8, cat:'open' },
+        { type:'item', code:'5', name:'제로밸리가든', x:81.6, y:89, d:6.8, cat:'open' }
       ];
       /*@HS-END*/
 
@@ -2769,7 +2772,10 @@
 
       var GUIDE_ID = 'seosin-landscape-guide';
       var POINT_D  = 3.2;
-      var MAP_D    = 3.0;   /* 번호 원 터치 지름 (이미지 폭 대비 %) — 최소 30px(모바일 26px) 보장 */
+      var MAP_D    = 3.0;   /* 번호 원 기본 지름 (이미지 폭 대비 %) — 개별 크기는 HOTSPOTS 항목의 d 값 (예: d:5) */
+      var D_MIN = 1, D_MAX = 20;   /* 개별 원 크기 범위 (%) */
+      function baseD(h){ return isLegend(h) ? POINT_D : MAP_D; }
+      function dOf(h){ return h.d != null ? h.d : baseD(h); }
       var LEGEND_Y = 101;   /* 범례 원도 누르면 장소 팝업이 열리도록 101 유지 */
       var ROW_Y    = 72;    /* y ≥ 72% = 하단 범례 줄 — 루트·장소 강조에서 제외 */
 
@@ -2859,7 +2865,7 @@
       function vars(h){
         var s = '--x:' + h.x + '%;--y:' + h.y + '%;';
         if (isZone(h)) s += '--w:' + h.w + '%;--h:' + h.h + '%;';
-        else s += '--d:' + (isLegend(h) ? (h.d != null ? h.d : POINT_D) : MAP_D) + '%;';
+        else s += '--d:' + dOf(h) + '%;--dk:' + Math.round(dOf(h) / baseD(h) * 1000) / 1000 + ';';
         return s;
       }
 
@@ -2880,7 +2886,7 @@
           : '<i>' + esc(h.code) + '</i>' + esc(name);
         var below = !zone && h.y < 14;
         var handles = '';
-        if (EDIT && (zone || legend)){
+        if (EDIT){
           handles = zone
             ? ['nw','ne','sw','se'].map(function(k){ return '<span class="guide-section__hd" data-h="' + k + '"></span>'; }).join('')
             : '<span class="guide-section__hd" data-h="r"></span>';
@@ -3450,7 +3456,7 @@
       ed.setAttribute('data-gs-editor', '');
       ed.innerHTML =
         '<div class="gse-head"><b>배치도 좌표 편집</b><span data-e-count></span><button type="button" data-e-min>접기</button></div>' +
-        '<p class="gse-help">드래그 = 이동 · 노란 점 = 이름표 크기 · 방향키 = 0.1% (Shift 1%) · Esc = 선택 해제<br>남색 = LEISURE 1·2·3·4 · 주황 = BALANCE 5·6·7·8 · 초록 = WALKING(단지외곽산책로)</p>' +
+        '<p class="gse-help">드래그 = 이동 · 노란 점 = 원 · 이름표 크기 · + / − 키 = 원 크기 · 방향키 = 0.1% (Shift 1%) · Esc = 선택 해제<br>남색 = LEISURE 1·2·3·4 · 주황 = BALANCE 5·6·7·8 · 초록 = WALKING(단지외곽산책로)</p>' +
         '<p class="gse-link" data-e-link></p>' +
         '<div class="gse-row">' +
           '<button type="button" data-e-mode="edit" class="is-on">편집</button>' +
@@ -3502,7 +3508,14 @@
               '<label class="gse-f" data-for="zone"><span>너비 %</span><input data-k="w" type="number" step="0.1" min="1" max="100"></label>' +
               '<label class="gse-f" data-for="zone"><span>높이 %</span><input data-k="h" type="number" step="0.1" min="1" max="100"></label>' +
               '<label class="gse-f" data-for="zone"><span>모양</span><select data-k="shape"><option value="rect">사각</option><option value="ellipse">타원</option></select></label>' +
-              '<label class="gse-f" data-for="legend"><span>터치 영역 지름 %</span><input data-k="d" type="number" step="0.1" min="0.5" max="20"></label>' +
+              '<div class="gse-f" data-for="point" style="grid-column:1/-1"><span>원 크기 (지름 %) — 선택한 원에만 적용</span>' +
+                '<input data-k="d" type="range" step="0.1" min="' + D_MIN + '" max="' + D_MAX + '" aria-label="원 크기 조절">' +
+                '<div class="gse-row gse-size">' +
+                  '<button type="button" data-e-dstep="-0.5" aria-label="원 작게">−</button>' +
+                  '<input data-k="d" type="number" step="0.1" min="' + D_MIN + '" max="' + D_MAX + '" aria-label="원 크기 숫자 입력">' +
+                  '<button type="button" data-e-dstep="0.5" aria-label="원 크게">+</button>' +
+                  '<button type="button" data-e-dreset>기본 크기</button>' +
+                '</div></div>' +
             '</div>' +
             '<div class="gse-row">' +
               '<button type="button" data-e-dup>복제</button>' +
@@ -3977,7 +3990,7 @@
         var h = HOTSPOTS[sel];
         eFields.hidden = !h;
         if (!h) return;
-        var kind = isZone(h) ? 'zone' : (isLegend(h) ? 'legend' : 'item');
+        var kind = isZone(h) ? 'zone' : 'point';
         each(eFields.querySelectorAll('[data-for]'), function(r){
           r.hidden = r.getAttribute('data-for') !== kind;
         });
@@ -3992,7 +4005,7 @@
         each(eFields.querySelectorAll('[data-k]'), function(inp){
           if (inp === eCode || document.activeElement === inp) return;
           var k = inp.getAttribute('data-k'), v = h[k];
-          if (k === 'd' && v == null) v = POINT_D;
+          if (k === 'd' && !isZone(h)) v = dOf(h);
           if (k === 'shape') v = h.shape || 'rect';
           if (k === 'name') v = nameOf(h);
           inp.value = (v == null) ? '' : v;
@@ -4000,6 +4013,19 @@
       }
 
       function refresh(){ render(); renderPick(); renderAddSel(); renderLink(); select(sel); }
+      /* 개별 원 크기 — 기본값과 같으면 d 를 지워 코드에 남기지 않음 */
+      function setD(h, v){
+        v = r1(clamp(v, D_MIN, D_MAX));
+        if (v === baseD(h)) delete h.d; else h.d = v;
+      }
+      function stepD(n){
+        var h = HOTSPOTS[sel];
+        if (!h || isZone(h)) return;
+        if (n == null) delete h.d; else setD(h, dOf(h) + n);
+        if (document.activeElement && eFields.contains(document.activeElement)) document.activeElement.blur();
+        applyOne(sel); fillFields(); save();
+        msg(h.code + ' ' + nameOf(h) + ' 원 크기 ' + dOf(h) + '%');
+      }
       function applyOne(i){
         var el = elOf(i);
         if (el) el.setAttribute('style', vars(HOTSPOTS[i]));
@@ -4091,8 +4117,9 @@
             h.y = r1(clamp(o.y + dy, 0, 100));
           }
         } else if (drag.mode === 'r'){
-          var d0 = o.d != null ? o.d : POINT_D;
-          h.d = r1(clamp(d0 + dx * 2, 0.5, 20));
+          /* 화면상 원 지름 1% 당 px — 작은 화면의 최소 크기 보장까지 반영 */
+          var ppd = Math.max(drag.rw / 100, 30 / baseD(o));
+          setD(h, dOf(o) + (e.clientX - drag.sx) * 2 / ppd);
         } else {
           var L = o.x, T = o.y, R = o.x + o.w, B = o.y + o.h, m = drag.mode;
           if (m.indexOf('w') > -1) L = clamp(Math.min(L + dx, R - 1), 0, 100);
@@ -4116,6 +4143,11 @@
         var t = e.target;
         if (t && /^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)) return;
         if (e.key === 'Escape'){ select(-1); return; }
+        if (!e.ctrlKey && !e.metaKey && !isZone(HOTSPOTS[sel]) && /^[+=_-]$/.test(e.key)){
+          e.preventDefault();
+          stepD((e.key === '+' || e.key === '=' ? 1 : -1) * (e.shiftKey ? 0.5 : 0.1));
+          return;
+        }
         var step = e.shiftKey ? 1 : 0.1, dx = 0, dy = 0;
         if (e.key === 'ArrowLeft') dx = -step;
         else if (e.key === 'ArrowRight') dx = step;
@@ -4161,8 +4193,10 @@
         } else {
           var v = parseFloat(inp.value);
           if (!isFinite(v)) return;
-          h[k] = r1(clamp(v, k === 'd' ? 0.5 : 0, 100));
+          if (k === 'd') setD(h, v);
+          else h[k] = r1(clamp(v, 0, 100));
           applyOne(sel);
+          if (k === 'd') fillFields();
         }
         save();
       });
@@ -4247,6 +4281,8 @@
           return;
         }
         if (b.hasAttribute('data-e-addall')){ setMode(false); addAll(); return; }
+        if (b.hasAttribute('data-e-dstep')){ stepD(Number(b.getAttribute('data-e-dstep'))); return; }
+        if (b.hasAttribute('data-e-dreset')){ stepD(null); return; }
         if (b.hasAttribute('data-e-dup')){
           if (sel < 0) return;
           var cp = JSON.parse(JSON.stringify(HOTSPOTS[sel]));
@@ -4313,7 +4349,7 @@
           if (isZone(h)){
             s += ', w:' + r1(h.w) + ', h:' + r1(h.h);
             if (h.shape === 'ellipse') s += ", shape:'ellipse'";
-          } else if (isLegend(h) && h.d != null && r1(h.d) !== POINT_D){
+          } else if (h.d != null && r1(h.d) !== baseD(h)){
             s += ', d:' + r1(h.d);
           }
           if (!isZone(h) && h.cat) s += ', cat:' + q(h.cat);
