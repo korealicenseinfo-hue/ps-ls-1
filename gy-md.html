@@ -22,8 +22,8 @@
 <meta property="og:description" content="물과 정원 속 여유를 즐기는 LEISURE COURSE, 활동과 사색이 조화를 이루는 BALANCE COURSE. 열 개의 조경공간을 AI 가이드로 만나 보세요.">
 <meta property="og:url" content="https://thesharp-landscape.co.kr/gy-lc.html">
 <!-- 공유 썸네일 (카카오톡 · 문자 · SNS) — 이미지를 바꾸면 ?v= 숫자도 함께 올리세요 -->
-<meta property="og:image" content="https://thesharp-landscape.co.kr/img/gy-md/1.jpg">
-<meta property="og:image:secure_url" content="https://thesharp-landscape.co.kr/img/gy-md/1.jpg">
+<meta property="og:image" content="https://thesharp-landscape.co.kr/img/gy-md/0-1.jpg">
+<meta property="og:image:secure_url" content="https://thesharp-landscape.co.kr/img/gy-md/0-1.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -34,13 +34,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="더샵광양레이크센텀 AI 조경 가이드">
 <meta name="twitter:description" content="LEISURE · BALANCE · WALKING COURSE. 열 개의 조경공간을 영상과 AI 음성 가이드로 둘러보세요.">
-<meta name="twitter:image" content="https://thesharp-landscape.co.kr/img/gy-md/1.jpg">
+<meta name="twitter:image" content="https://thesharp-landscape.co.kr/img/gy-md/0-1.jpg">
 <meta name="twitter:image:alt" content="더샵광양레이크센텀 AI 조경 가이드 — 도슨트 투어 맵">
 
 <!-- 검색 썸네일 -->
-<meta name="thumbnail" content="https://thesharp-landscape.co.kr/img/gy-md/1.jpg">
-<meta itemprop="image" content="https://thesharp-landscape.co.kr/img/gy-md/1.jpg">
-<link rel="image_src" href="https://thesharp-landscape.co.kr/img/gy-md/1.jpg">
+<meta name="thumbnail" content="https://thesharp-landscape.co.kr/img/gy-md/0-1.jpg">
+<meta itemprop="image" content="https://thesharp-landscape.co.kr/img/gy-md/0-1.jpg">
+<link rel="image_src" href="https://thesharp-landscape.co.kr/img/gy-md/0-1.jpg">
 
 <!-- 파비콘 -->
 <link rel="icon" href="./img/favicon.png" type="image/png">
@@ -51,7 +51,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://player.vimeo.com">
 <link rel="preconnect" href="https://www.youtube-nocookie.com">
-<link rel="preload" as="image" href="./img/gy-md/guide-map.jpg">
+<link rel="preload" as="image" href="./img/gy-md/guide-temp.jpg">
 
 <!-- 구조화 데이터 -->
 <script type="application/ld+json">
@@ -61,8 +61,8 @@
   "name": "더샵광양레이크센텀 AI 조경 가이드",
   "url": "https://thesharp-landscape.co.kr/gy-lc.html",
   "inLanguage": "ko-KR",
-  "image": "https://thesharp-landscape.co.kr/img/gy-md/1.jpg",
-  "thumbnailUrl": "https://thesharp-landscape.co.kr/img/gy-md/1.jpg",
+  "image": "https://thesharp-landscape.co.kr/img/gy-md/0-1.jpg",
+  "thumbnailUrl": "https://thesharp-landscape.co.kr/img/gy-md/0-1.jpg",
   "description": "더샵광양레이크센텀의 열 개 조경공간을 LEISURE COURSE(ROUTE.1 · 400m), BALANCE COURSE(ROUTE.2 · 700m), 단지외곽산책로(ROUTE.3 · 1.0km)를 따라 영상과 음성으로 안내하는 조경 가이드",
   "publisher": { "@type": "Organization", "name": "POSCO E&C" }
 }
@@ -2375,13 +2375,14 @@
       box-shadow:none; animation:none; transition:none;
     }
     #guide-section.is-edit .guide-section__hs::after{
-      content:attr(data-code);
+      content:attr(data-label);
       inset:auto; left:50%; top:50%; transform:translate(-50%,-50%);
       opacity:1; border:0; animation:none;
       padding:2px 4px; border-radius:3px;
       font-size:11px; font-weight:700; line-height:1; color:#fff; background:var(--gs-c);
     }
     #guide-section.is-edit .guide-section__hs--legend::before{ border-style:dotted; }
+    #guide-section.is-edit .guide-section__hs[data-label=""]::after{ display:none; }
     #guide-section.is-edit .guide-section__tip{ display:none; }
     #guide-section.is-edit .guide-section__hs.is-sel{ z-index:6; }
     #guide-section.is-edit .guide-section__hs.is-sel::before{
@@ -2907,7 +2908,7 @@
         }
         return '<button type="button" class="' + cls + '"' +
                ' data-i="' + i + '" data-type="' + (zone ? 'zone' : 'item') + '"' +
-               ' data-code="' + esc(h.code) + '" data-cat="' + catOf(h) + '"' +
+               ' data-code="' + esc(h.code) + '" data-label="' + (h.mark ? '' : esc(h.code)) + '" data-cat="' + catOf(h) + '"' +
                ' style="' + vars(h) + (n != null ? '--gs-n:' + n + ';' : '') + '"' +
                (zone || h.go ? '' : ' aria-haspopup="dialog"') +
                ' aria-label="' + esc(label) + '">' +
@@ -4447,7 +4448,7 @@
     </div>
     <figure class="sc-fig">
       <!-- ★ 루트 대표 이미지 — src 만 교체 -->
-      <img class="sc-img" src="./img/gy-md/1.jpg" alt="LEISURE COURSE 네이처테라스 전경" loading="lazy" decoding="async" width="1600" height="900">
+      <img class="sc-img" src="./img/gy-md/0-1.jpg" alt="LEISURE COURSE 네이처테라스 전경" loading="lazy" decoding="async" width="1600" height="900">
     </figure>
     <ol class="sc-flow" aria-label="레저 코스 이동 순서">
       <li><button type="button" class="sc-flow-btn" data-sc-place="1"><span class="sc-flow-no">1</span><span class="sc-flow-name">네이처테라스</span></button></li>
@@ -4460,9 +4461,9 @@
       <p class="sc-label">Description</p>
       <div class="sc-text">
         <p class="sc-lede">자연을 품은 대표 광장, 네이처테라스에서 투어가 시작됩니다.</p>
-        <p>네이처테라스에서 페르마타가든까지 이어지는 400m의 동선은 <br class="sc-br">물과 정원 속에서 여유를 즐기는 리조트형 산책길입니다.</p>
-        <p>물빛이 머무는 <span class="sc-nb">워터테라스</span>와 아이들의 물놀이터 <span class="sc-nb">플루메리아 아일랜드</span>를 지나면 <br class="sc-br">악보 위 쉼표 같은 정원, <span class="sc-nb">페르마타가든</span>에 닿습니다.</p>
-        <p>페르마타가든에서 제로밸리가든으로 이어 걸으면 <br class="sc-br">밸런스 코스가 시작됩니다.</p>
+        <p>네이처테라스에서 페르마타가든까지 이어지는 <br class="sc-br">물과 정원이 빚어내는 풍경을 따라 일상에 여유가 더해집니다.</p>
+        <p>물빛이 머무는 <span class="sc-nb">워터테라스</span>와 물놀이터 <span class="sc-nb">플루메리아 아일랜드</span>를 지나면 <br class="sc-br">악보 위 쉼표처럼 잠시 머물고 싶은 <span class="sc-nb">페르마타가든</span>이 펼쳐집니다.</p>
+        <p>멀리 떠나지 않아도 가까이에서 누릴 수 있는 특별한 휴식, <br class="sc-br">단지 안에서 만나보세요.</p>
       </div>
     </div>
     <div class="sc-links">
@@ -4481,7 +4482,7 @@
     </div>
     <figure class="sc-fig">
       <!-- ★ 루트 대표 이미지 — src 만 교체 -->
-      <img class="sc-img" src="./img/gy-md/6.jpg" alt="BALANCE COURSE 제로밸리가든 전경" loading="lazy" decoding="async" width="1600" height="900">
+      <img class="sc-img" src="./img/gy-md/0-2.jpg" alt="BALANCE COURSE 제로밸리가든 전경" loading="lazy" decoding="async" width="1600" height="900">
     </figure>
     <ol class="sc-flow" aria-label="밸런스 코스 이동 순서">
       <li><button type="button" class="sc-flow-btn" data-sc-place="5"><span class="sc-flow-no">5</span><span class="sc-flow-name">제로밸리가든</span><span class="sc-flow-sub">주민운동시설</span></button></li>
@@ -4492,10 +4493,10 @@
     <div class="sc-desc">
       <p class="sc-label">Description</p>
       <div class="sc-text">
-        <p class="sc-lede">하루의 활력을 깨우는 제로밸리가든에서 두 번째 여정이 시작됩니다.</p>
-        <p>제로밸리가든에서 엔트런스플라자까지 이어지는 700m의 동선은 <br class="sc-br">활동과 사색이 조화를 이루는 장면들을 차례로 펼쳐 보입니다.</p>
-        <p>주민운동시설에서 몸을 깨우고, 아이들의 놀이터 <span class="sc-nb">써니빌리지</span>를 지나 <br class="sc-br"><span class="sc-nb">메디테이션가든</span>에서 차분히 마음을 고릅니다.</p>
-        <p>마동 생태공원과 마주한 <span class="sc-nb">엔트런스플라자</span>에 닿으며 <br class="sc-br">두 번째 루트가 마무리됩니다.</p>
+        <p class="sc-lede">하루의 활력을 깨우는 제로밸리가든에서 두 번째 코스가 시작됩니다.</p>
+        <p>제로밸리가든에서 엔트런스플라자까지 이어지는 700m 구간에는 <br class="sc-br">운동과 놀이, 사색의 풍경이 차례로 펼쳐집니다.</p>
+        <p>주민운동시설에서 몸을 움직이고, 아이들의 웃음이 번지는 <span class="sc-nb">써니빌리지</span>를 지나 <br class="sc-br"><span class="sc-nb">메디테이션가든</span>에서 고요한 쉼을 누려보세요.</p>
+        <p>마동 생태공원과 맞닿은 <span class="sc-nb">엔트런스플라자</span>에 다다르면, <br class="sc-br">자연 속에서 채운 건강한 여운이 이어집니다.</p>
       </div>
     </div>
     <div class="sc-links">
@@ -4514,10 +4515,10 @@
     </div>
     <figure class="sc-fig">
       <!-- ★ 루트 대표 이미지 — src 만 교체 -->
-      <img class="sc-img" src="./img/gy-md/10.jpg" alt="WALKING COURSE 단지외곽산책로 전경" loading="lazy" decoding="async" width="1600" height="900">
+      <img class="sc-img" src="./img/gy-md/0-3.jpg" alt="WALKING COURSE 단지외곽산책로 전경" loading="lazy" decoding="async" width="1600" height="900">
     </figure>
     <ol class="sc-flow" aria-label="단지외곽산책로 장소">
-      <li><button type="button" class="sc-flow-btn" data-sc-place="gate"><span class="sc-flow-no is-txt">출입</span><span class="sc-flow-name">부출입구</span></button></li>
+      <li><button type="button" class="sc-flow-btn" data-sc-place="gate"><span class="sc-flow-no is-txt" aria-hidden="true"></span><span class="sc-flow-name">부출입구</span></button></li>
       <li><button type="button" class="sc-flow-btn" data-sc-place="9"><span class="sc-flow-no">9</span><span class="sc-flow-name">레이어드가든</span></button></li>
       <li><button type="button" class="sc-flow-btn" data-sc-place="10"><span class="sc-flow-no">10</span><span class="sc-flow-name">썬큰가든</span></button></li>
     </ol>
@@ -5702,6 +5703,7 @@
   background:linear-gradient(to top, rgba(5,9,8,.88), rgba(5,9,8,0));
   pointer-events:none;
 }
+#seosin-landscape-guide .slg-modal-code.is-dot{ min-width:0; width:1.15em; height:1.15em; padding:0; border-radius:50%; align-self:center; }
 #seosin-landscape-guide .slg-slide-code{
   flex:0 0 auto; display:inline-grid; place-items:center; min-width:2.6em;
   padding:.2em .5em; border-radius:5px;
@@ -6285,7 +6287,7 @@
        play  : true = 놀이공간 · kind = 놀이공간 구분
        audio : ★ 장소 음성 해설 파일 — 문자열 또는 배열 · '' 로 비우면 '설명 듣기' 버튼 숨김
      [시설]  ITEMS — 장소 팝업 갤러리에 이어서 표시 (place = 소속 장소 코드) · 현재 없음
-     ★ 장소 사진 = 각 장소의 img 경로 (./img/gy-md/) · 추가 사진은 imgs 배열에 넣으면 팝업에서 넘겨 볼 수 있음
+     ★ 장소 사진 = 번호-순번.jpg (./img/gy-md/1-1.jpg …) · img = 첫 장, imgs = 나머지 (팝업에서 넘겨 보기) · 부출입구 = 11-*
          첫 장(img) = 목록 썸네일 · 팝업 첫 장 / 없는 파일은 자동으로 빠지고, 하나도 없으면 이름 카드로 대체
      ========================================================== */
   var ZONES = {
@@ -6295,21 +6297,21 @@
         desc:'네이처테라스에서 출발해 워터테라스와 물놀이터 플루메리아 아일랜드를 지나 페르마타가든에 닿는 400m의 레저 코스입니다. 페르마타가든에서 제로밸리가든으로 이어 걸으면 밸런스 코스가 시작됩니다.',
         quote:'물과 정원 속에서 여유를 즐기는 리조트형 동선',
         route:'ROUTE.1', length:'400m', places:['1','2','3','4'],
-        spots:[], img:'./img/gy-md/1.jpg', video:'' },
+        spots:[], img:'./img/gy-md/0-1.jpg', video:'' },
 
     open:{ mark:'B', title:'Balance Course', ko:'밸런스 코스', sub:'ROUTE.2 · 700m · 제로밸리가든 → 써니빌리지 탐험 → 메디테이션가든 → 엔트런스플라자',
         line:'활동과 사색이 조화를 이루는 동선',
         desc:'제로밸리가든에서 출발해 써니빌리지와 메디테이션가든을 지나 엔트런스플라자에 닿는 700m의 밸런스 코스입니다.',
         quote:'활동과 사색이 조화를 이루는 동선',
         route:'ROUTE.2', length:'700m', places:['5','6','7','8'],
-        spots:[], img:'./img/gy-md/6.jpg', video:'' },
+        spots:[], img:'./img/gy-md/0-2.jpg', video:'' },
 
     walk:{ mark:'W', title:'Walking Course', ko:'단지외곽산책로', sub:'ROUTE.3 · 1.0km · 단지외곽산책로 · 부출입구 → 레이어드가든 → 썬큰가든',
         line:'단지를 한 바퀴 감싸는 산책길',
         desc:'부출입구에서 출발해 단지의 가장자리를 따라 이어지는 1.0km의 순환 산책로입니다. 밸런스 코스와 레저 코스를 하나로 감싸며, 계절의 변화를 느끼며 가볍게 걷기 좋은 길입니다.',
         quote:'',
         route:'ROUTE.3', length:'1.0km', places:['gate','9','10'],
-        spots:[], img:'./img/gy-md/10.jpg', video:'' }
+        spots:[], img:'./img/gy-md/0-3.jpg', video:'' }
 
   };
 
@@ -6322,92 +6324,92 @@
   var PLACES = [
     /* ROUTE.1 · LEISURE COURSE · 400m — 1 → 2 → 3 → 4 */
     { code:'1', course:'community', name:'네이처테라스', en:'NATURE TERRACE', key:true, play:false,
-      feat:'대표 광장 · 넓은 잔디 공간', img:'./img/gy-md/1.jpg',
-      imgs:[],
+      feat:'캐스케이드 · 조형 폰드 · 회랑형 티하우스', img:'./img/gy-md/1-1.jpg',
+      imgs:['./img/gy-md/1-2.jpg', './img/gy-md/1-3.jpg', './img/gy-md/1-4.jpg'],
       audio:'./img/gy-md/audio/4.wav',
       line:'이국적인 경관을 만나는 대표적인 리조트 정원',
-      desc:'네이처테라스는 자연을 품고 일상을 담아내는 단지의 대표 광장입니다. 단지의 중심에 넓은 잔디 공간이 펼쳐지고, 다채로운 자연의 풍경이 하나로 이어집니다. 계절마다 변화하는 경관과 사람의 온기가 어우러지는 공간입니다.',
-      tip:'잠시 걸음을 멈추고 탁 트인 풍경을 바라보세요. 레저 코스의 여정이 이곳에서 시작됩니다.' },
+      desc:'단지 한가운데 펼쳐진 대표 수경 정원으로, 코코스야자와 소철이 이국적인 분위기를 더합니다.\n산책길을 따라 흐르는 폰드와 층층이 떨어지는 캐스케이드가 걸음마다 다른 물빛을 선사합니다.\n회랑형 티하우스에 앉아 사계절 편안히 머물며 물과 정원이 건네는 여유를 느껴보세요.',
+      tip:'티하우스에 앉아 다섯 단으로 이어지는 물줄기를 한눈에 감상해보세요.\n해가 진 뒤에는 라인조명이 더하는 색다른 정원의 풍경도 만나볼 수 있습니다.' },
     { code:'2', course:'community', name:'워터테라스', en:'WATER TERRACE', key:true, play:false,
-      feat:'수경 공간 · 휴식', img:'./img/gy-md/2.jpg',
-      imgs:[],
+      feat:'캐스케이드 · 미술장식품', img:'./img/gy-md/2-1.jpg',
+      imgs:['./img/gy-md/2-2.jpg', './img/gy-md/2-3.jpg', './img/gy-md/2-4.jpg'],
       audio:'./img/gy-md/audio/5.wav',
       line:'산책과 휴식 속에서 물과 예술을 함께 누리는 수공간',
-      desc:'워터테라스는 산책과 휴식 속에서 물과 예술을 함께 누리는 수공간입니다. 층층이 흘러내리는 물줄기와 이국적인 나무들이 어우러져 리조트에 온 듯한 풍경을 만듭니다. 흐르는 물을 곁에 두고 걸음을 한 박자 늦추어 보세요.',
-      tip:'물가에 잠시 머물며 빛에 따라 달라지는 물의 표정을 바라보세요.' },
+      desc:'네이처테라스의 물길을 따라 걷다 보면, 물과 예술이 어우러진 워터테라스에 닿습니다.\n단차를 따라 흐르는 물소리가 산책길에 잔잔한 리듬을 더하고, 잠시 쉬어갈 여유를 건넵니다.\n휴게공간에 머물면 캐스케이드와 미술장식품이 어우러진 풍경이 한눈에 펼쳐집니다.',
+      tip:'휴게공간에 앉아 캐스케이드와 미술장식품을 한눈에 감상해보세요.' },
     { code:'3', course:'community', name:'플루메리아 아일랜드', en:'PLUMERIA ISLAND', key:false, play:true, kind:'물놀이터',
-      feat:'물놀이터', img:'./img/gy-md/4.jpg',
-      imgs:[],
+      feat:'물놀이시설 · 파고라', img:'./img/gy-md/3-1.jpg',
+      imgs:['./img/gy-md/3-2.jpg', './img/gy-md/3-3.jpg', './img/gy-md/3-4.jpg'],
       audio:'./img/gy-md/audio/6.wav',
       line:'리조트의 워터파크처럼 시원하게 뛰어놀 수 있는 물놀이터',
-      desc:'플루메리아 아일랜드는 리조트의 워터파크처럼 시원하게 뛰어놀 수 있는 물놀이터입니다. 알록달록한 놀이시설과 아이들의 웃음소리가 어우러져, 멀리 떠나지 않아도 휴양지의 하루를 만날 수 있습니다.',
-      tip:'아이의 손을 잡고 시원한 물놀이의 즐거움을 함께 느껴 보세요.' },
+      desc:'네이처테라스를 따라 흐르던 물길은 아이들의 웃음이 피어나는 플루메리아 아일랜드로 이어집니다.\n여름에는 시원한 물놀이를, 겨울에는 일반 놀이터로 즐길 수 있어 사계절 내내 아이들의 즐거운 놀이터가 되어줍니다.\n냉난방기를 갖춘 파고라에서는 아이들이 노는 모습을 바라보며 가족이 함께 쾌적한 시간을 보낼 수 있습니다.',
+      tip:'아이의 손을 잡고 시원한 물놀이의 즐거움을 함께 느껴보세요.' },
     { code:'4', course:'community', name:'페르마타가든', en:'FERMATA GARDEN', key:true, play:false,
-      feat:'라운지 · 산책로', img:'./img/gy-md/5.jpg',
-      imgs:[],
+      feat:'조형 팽나무 · 스틸 휴게시설 · 파고라', img:'./img/gy-md/4-1.jpg',
+      imgs:['./img/gy-md/4-2.jpg', './img/gy-md/4-3.jpg', './img/gy-md/4-4.jpg', './img/gy-md/4-5.jpg'],
       audio:'./img/gy-md/audio/7.wav',
       line:'스틸과 웨이브패널이 빚어낸 머무는 여유의 정원',
-      desc:'페르마타가든은 일상의 템포를 늦추고 여유와 낭만을 즐기는 공간입니다. 악보 위의 쉼표처럼 바쁜 걸음을 잠시 멈추고 여운을 즐기는 로맨틱 정원으로, 부드럽게 이어지는 산책로를 따라 아름다운 휴식이 피어납니다.',
-      tip:'더샵이 선사하는 인상적인 정원에서 나만의 여유로운 선율을 완성해 보세요. 이어서 제로밸리가든으로 걸으면 밸런스 코스와 만납니다.' },
+      desc:'물의 활기를 지나면 잠시 걸음을 늦추고 쉬어갈 수 있는 페르마타가든이 기다립니다.\n포스코를 대표하는 스틸 휴게시설과 원형 파고라가 정원에 견고하면서도 세련된 분위기를 더합니다.\n산책길에 잠시 쉼표를 더해주는 이곳에서 일상의 여유를 느껴보세요.',
+      tip:'파고라에 앉아 웨이브 미러패널에 비치는 하늘과 정원의 풍경을 살펴보세요.' },
 
     /* ROUTE.2 · BALANCE COURSE · 700m — 5 → 6 → 7 → 8 */
     { code:'5', course:'open', name:'제로밸리가든', en:'ZERO VALLEY GARDEN', key:true, play:false,
-      feat:'주민운동시설', img:'./img/gy-md/6.jpg',
-      imgs:[],
+      feat:'멀티코트 · 러닝트랙 · 체력단련시설', img:'./img/gy-md/5-1.jpg',
+      imgs:['./img/gy-md/5-2.jpg', './img/gy-md/5-3.jpg'],
       audio:'./img/gy-md/audio/8.wav',
       line:'숲의 녹음 속에서 운동을 함께 즐기는 야외운동공간',
-      desc:'제로밸리가든은 숲의 녹음 속에서 운동을 함께 즐기는 야외운동공간입니다. 운동 코트를 감싸는 트랙을 따라 걷고 뛰며 하루의 활력을 채울 수 있습니다. 밸런스 코스의 활기찬 시작을 여는 공간입니다.',
-      tip:'밸런스 코스를 걷기 전, 이곳에서 가볍게 몸을 풀어 보세요.' },
+      desc:'울창한 숲의 기운을 느끼며 몸을 움직일 수 있는 제로밸리가든입니다.\n멀티코트와 러닝트랙, 체력단련시설이 한데 어우러져 가족과 이웃의 활기찬 시간을 채워줍니다.\n나무 그늘 아래에서 맑은 공기를 마시며 자연과 함께하는 운동의 즐거움을 느껴보세요.',
+      tip:'숲의 풍경을 곁에 두고 러닝트랙을 따라 걸어보세요.\n자연 속에서 움직이는 기분을 느낄 수 있습니다.' },
     { code:'6', course:'open', name:'써니빌리지 탐험', en:'SUNNY VILLAGE', key:false, play:true, kind:'어린이놀이터 + 유아놀이터',
-      feat:'어린이놀이터 · 유아놀이터', img:'./img/gy-md/7.jpg',
-      imgs:[],
+      feat:'어린이놀이터 · 유아놀이터 · 파고라', img:'./img/gy-md/6-1.jpg',
+      imgs:['./img/gy-md/6-2.jpg', './img/gy-md/6-3.jpg', './img/gy-md/6-4.jpg'],
       audio:'./img/gy-md/audio/9.wav',
       line:'놀이와 쉼이 어우러져 아이와 가족이 함께하는 놀이터',
-      desc:'써니빌리지 탐험은 놀이와 쉼이 어우러져 아이와 가족이 함께하는 놀이터입니다. 어린이놀이터와 유아놀이터가 나란히 있어 나이가 다른 아이들도 각자의 즐거움을 찾을 수 있습니다.',
-      tip:'아이의 나이에 맞는 놀이터를 골라 함께 시간을 보내 보세요.' },
+      desc:'아이들의 호기심과 웃음이 가득 모이는 써니빌리지입니다.\n조합놀이대와 언덕을 살린 마운딩 놀이시설이 이어져 아이들의 상상 속 모험을 펼쳐줍니다.\n어린이놀이터와 유아놀이터가 나란히 있어 나이가 다른 아이들도 각자의 즐거움을 찾을 수 있습니다.',
+      tip:'아이의 나이에 맞는 놀이터를 골라 함께 시간을 보내보세요.' },
     { code:'7', course:'open', name:'메디테이션가든', en:'MEDITATION GARDEN', key:true, play:false,
-      feat:'명상 · 사색 정원', img:'./img/gy-md/8.jpg',
-      imgs:[],
+      feat:'조형 앉음벽 · 쉘터', img:'./img/gy-md/7-1.jpg',
+      imgs:['./img/gy-md/7-2.jpg', './img/gy-md/7-3.jpg'],
       audio:'./img/gy-md/audio/10.wav',
       line:'푸른 숲의 흐름을 단지로 이어받은 사색과 회복의 정원',
-      desc:'메디테이션가든은 푸른 숲의 흐름을 단지로 이어받은 사색과 회복의 정원입니다. 초록에 둘러싸인 쉼터에 앉아 일상의 소음을 잠시 내려놓을 수 있습니다. 활기로 시작한 밸런스 코스에 차분한 쉼을 더합니다.',
-      tip:'천천히 숨을 고르며 바람과 나뭇잎 소리에 귀를 기울여 보세요.' },
+      desc:'메디테이션가든은 푸른 숲의 흐름을 단지로 이어받은 사색과 회복의 정원입니다.\n키 큰 나무 아래 산수유와 산딸나무가 계절마다 꽃과 열매로 정원의 풍경을 다채롭게 물들입니다.\n곡선형 앉음벽과 조형 쉘터에 잠시 머물며 고요한 정원 속에서 마음을 쉬어가세요.',
+      tip:'산책로를 따라 소공원으로 이어지는 푸른 숲의 풍경과 계절마다 달라지는 나무의 표정을 감상해보세요.' },
     { code:'8', course:'open', name:'엔트런스플라자', en:'ENTRANCE PLAZA', key:true, play:false,
-      feat:'출입 광장 · 마동 생태공원 연결', img:'./img/gy-md/9.jpg',
-      imgs:[],
+      feat:'주출입구 광장 · 화계 · 특화조명', img:'./img/gy-md/8-1.jpg',
+      imgs:['./img/gy-md/8-2.jpg', './img/gy-md/8-3.jpg'],
       audio:'./img/gy-md/audio/11.wav',
       line:'계절의 풍경과 빛으로 귀가를 가장 먼저 맞이하는 공간',
-      desc:'엔트런스플라자는 계절의 풍경과 빛으로 귀가를 가장 먼저 맞이하는 공간입니다. 마동 생태공원과 마주한 자리에서 낮에는 계절의 풍경이, 밤에는 은은한 빛이 오가는 걸음을 반깁니다. 밸런스 코스의 여정이 마무리되는 곳입니다.',
-      tip:'투어를 마친 뒤 마동 생태공원까지 산책을 이어 가 보세요.' },
+      desc:'단지의 첫인상을 완성하는 엔트런스플라자가 귀가하는 발걸음을 따뜻하게 맞이합니다.\n마동저수지와 단지를 잇는 이곳 화계에는 소나무의 기품과 홍가시나무의 계절감이 어우러집니다.\n해가 지면 외벽 특화조명이 은은히 빛나며 낮과는 또 다른 풍경을 선사합니다.',
+      tip:'투어를 마친 뒤 마동 생태공원까지 산책을 이어가 보세요.\n해가 진 뒤에는 조명이 물들이는 풍경도 만날 수 있습니다.' },
 
     /* ROUTE.3 · WALKING COURSE · 1.0km — 9 · 10 */
     { code:'9', course:'walk', name:'레이어드가든', en:'LAYERED GARDEN', key:true, play:false,
-      feat:'테라스 정원', img:'./img/gy-md/10.jpg',
-      imgs:[],
+      feat:'테라스 정원 · 앉음벽', img:'./img/gy-md/9-1.jpg',
+      imgs:['./img/gy-md/9-2.jpg'],
       audio:'./img/gy-md/audio/12.wav',
       line:'높낮이를 따라 층층이 다른 풍경을 담은 테라스 정원',
-      desc:'레이어드가든은 높낮이를 따라 층층이 다른 풍경을 담은 테라스 정원입니다. 키와 색이 다른 나무와 풀이 단마다 겹쳐지며 깊이 있는 초록을 완성합니다. 단지외곽산책로를 걷다 만나는 여유로운 쉼의 자리입니다.',
-      tip:'가까이에서, 그리고 조금 떨어져서 바라보며 층층이 달라지는 풍경을 비교해 보세요.' },
+      desc:'높낮이가 다른 지형을 살려 층마다 새로운 풍경을 담은 레이어드가든입니다.\n테라스마다 각기 다른 분위기가 펼쳐져 정원을 입체적으로 경험할 수 있습니다.\n이웃과 이야기를 나누거나 나만의 여유를 누려보세요.',
+      tip:'정원에 앉아 높이에 따라 달라지는 풍경을 비교해보세요.' },
     { code:'10', course:'walk', name:'썬큰가든', en:'SUNKEN GARDEN', key:true, play:false,
-      feat:'커뮤니티 연계 정원', img:'./img/gy-md/11.jpg',
-      imgs:[],
+      feat:'선큰 정원 · 커뮤니티 연결동선', img:'./img/gy-md/10-1.jpg',
+      imgs:['./img/gy-md/10-2.jpg', './img/gy-md/10-3.jpg', './img/gy-md/10-4.jpg'],
       audio:'./img/gy-md/audio/13.wav',
       line:'커뮤니티 곁에서 하늘과 바람을 누리는 아늑한 정원',
-      desc:'썬큰가든은 커뮤니티 곁에서 하늘과 바람을 누리는 아늑한 정원입니다. 초록에 둘러싸인 테이블에 앉아 이웃과 이야기를 나누거나 혼자만의 시간을 보낼 수 있습니다. 배치도의 두 곳에서 만날 수 있습니다.',
-      tip:'테이블에 잠시 앉아 머리 위로 열린 하늘을 올려다보세요.' },
+      desc:'커뮤니티시설과 마주한 선큰라운지는 일상에 잠깐의 쉼을 더하는 작은 정원입니다.\n주변보다 한 단 낮은 공간이 아늑한 분위기를 만들어 바깥의 소란에서 한 걸음 물러나게 합니다.\n운동을 마친 뒤 이곳에 머물며 바람을 느끼고 숨을 고르는 시간을 가져보세요.',
+      tip:'정원에 앉아 탁 트인 하늘을 바라보며 고요한 휴식을 즐겨보세요.' },
 
-    /* 부출입구 — 번호 없는 표시점 · no = 번호 자리에 대신 보일 글자 · 배치도 연두 점(code 'gate')과 연결 */
-    { code:'gate', no:'출입', course:'walk', name:'부출입구', en:'SUB ENTRANCE', key:false, play:false,
-      feat:'보행 출입구 · 밸런스 코스 · 단지외곽산책로 연결', img:'',
-      imgs:[],
+    /* 부출입구 — 번호 없는 표시점 · no:'' = 번호 자리를 글자 없는 원으로 · 배치도 연두 점(code 'gate')과 연결 */
+    { code:'gate', no:'', course:'walk', name:'부출입구', en:'SUB ENTRANCE', key:false, play:false,
+      feat:'키즈스테이션 · 조형소나무', img:'./img/gy-md/11-1.jpg',
+      imgs:['./img/gy-md/11-2.jpg', './img/gy-md/11-3.jpg'],
       audio:'',
-      line:'단지외곽산책로가 시작되는 단지 서쪽의 보행 출입구',
-      desc:'부출입구는 단지 서쪽에서 들어오는 보행 출입구입니다. 1.0km 단지외곽산책로가 이곳에서 시작되며, 밸런스 코스와도 만나 써니빌리지와 제로밸리가든 어느 쪽으로든 바로 걸음을 이어갈 수 있습니다.',
-      tip:'이곳에서 단지외곽산책로를 따라 한 바퀴 걸어 보세요. 레이어드가든과 썬큰가든을 차례로 만납니다.' }
+      line:'키즈스테이션과 조형소나무가 맞이하는 단지의 또 다른 출입 공간',
+      desc:'단지의 또 다른 출입 공간인 부출입구에는 편안한 기다림을 위한 키즈스테이션이 마련되어 있습니다.\n냉난방기를 갖춘 키즈스테이션에서 쾌적하게 머물 수 있고, 중앙 로터리의 조형소나무가 공간에 멋스러운 분위기를 더합니다.\n어린이집과 놀이터가 가까이 있어 아이들을 기다리는 시간도 여유롭게 보낼 수 있습니다.',
+      tip:'키즈스테이션에서 아이와 함께 편안하게 기다리며 놀이터에서도 즐거운 시간을 보내보세요.' }
   ];
 
-  /* 번호 자리에 보일 글자 — no 가 있으면 no, 없으면 code */
-  function noOf(p){ return (p && p.no) || (p && p.code) || ''; }
+  /* 번호 자리에 보일 글자 — no 가 있으면 no(빈 값이면 글자 없음), 없으면 code */
+  function noOf(p){ if(!p) return ''; return p.no != null ? p.no : (p.code || ''); }
 
   /* [음성 해설] 장소 · 시설 각각의 audio 값을 그대로 사용 (문자열 또는 배열 · 비우면 버튼 숨김) */
   function audioOf(o){
@@ -6843,7 +6845,7 @@
       return ''
         + '<li><button type="button" class="slg-stop" data-place="' + i + '"' + (p.play ? ' data-play' : '') + ' aria-haspopup="dialog"'
         +   ' aria-label="' + esc((p.no ? '' : p.code + ' ') + p.name + ' — 장소 설명 보기') + '">'
-        +   '<span class="slg-stop-no' + (p.no ? ' is-txt' : '') + '">' + esc(noOf(p)) + '</span>'
+        +   '<span class="slg-stop-no' + (p.no != null ? ' is-txt' : '') + '">' + esc(noOf(p)) + '</span>'
         +   '<span class="slg-stop-thumb"><b>' + esc(noOf(p)) + '</b>'
         +     (p.img ? '<img src="' + esc(p.img) + '" alt="" loading="lazy" decoding="async">' : '')
         +   '</span>'
@@ -6937,7 +6939,7 @@
       ? '<span class="slg-thumb-fallback"><span>' + esc(s.name || '') + '</span></span>'
       : '<span class="slg-thumb-fallback"><b>' + esc(s.code) + '</b><span>' + esc(s.label || '') + '</span></span>';
     var cap = s.fac
-      ? '<span class="slg-slide-cap"><span class="slg-slide-code">' + esc(s.code) + '</span>'
+      ? '<span class="slg-slide-cap">' + (s.code ? '<span class="slg-slide-code">' + esc(s.code) + '</span>' : '')
       +   '<span class="slg-slide-text"><b>' + esc(s.name) + '</b>' + (s.sub ? '<small>' + esc(s.sub) + '</small>' : '') + '</span></span>'
       : '';
     return '<div class="slg-slide" role="group" aria-roledescription="슬라이드"'
@@ -7334,6 +7336,7 @@
     var co = (z.places || []).indexOf(p.code);
 
     mCode.textContent  = noOf(p);
+    mCode.classList.toggle('is-dot', !noOf(p));
     mCat.textContent   = (p.play ? (p.kind || '놀이공간') : (p.key ? '대표 공간' : (p.no ? '출입구' : '조경공간'))) + ' · ' + (z.route || '');
     mName.textContent  = p.name;
     mSub.textContent   = p.en || '';
